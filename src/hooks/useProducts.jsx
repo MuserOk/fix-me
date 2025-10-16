@@ -1,4 +1,6 @@
 import { useReducer } from "react"; 
+import { useEffect } from "react";
+import axios from "axios";
 
 const initialState = {
     products: null,
@@ -56,7 +58,7 @@ const reducer = (state, action) => {
             dispatch({ type: "FETCH_ERROR", payload: error.message }); // Despachamos la acción FETCH_ERROR con el mensaje de error
         }
     };
-
+    
     useEffect(() => {
         if (url) {
             fetchData();
